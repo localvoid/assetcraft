@@ -173,7 +173,7 @@ test('history enforced against persisted state', async () => {
 
   // Tamper the history hash: next cycle must throw.
   const state = JSON.parse(readFileSync(path, 'utf8')) as { history: { sha256: string }[] };
-  state.history[0]!.sha256 = 'other';
+  state.history[0].sha256 = 'other';
   writeFileSync(path, JSON.stringify(state));
   await prepareDeploy({ manifests: [manifestPath], path, now: 2000 }).then(
     () => {
@@ -231,9 +231,9 @@ test('object urls use origin-scoped history keys', async () => {
   const state = JSON.parse(readFileSync(path, 'utf8')) as {
     history: { url: string; sha256: string }[];
   };
-  const historyUrl = state.history[0]!.url;
+  const historyUrl = state.history[0].url;
   equal(historyUrl, 'https://cdn.example/s/a.js');
-  state.history[0]!.url = 'https://other.example/s/a.js';
+  state.history[0].url = 'https://other.example/s/a.js';
   writeFileSync(path, JSON.stringify(state));
   await prepareDeploy({ manifests: [manifestPath], path, now: 2000 });
 
@@ -359,7 +359,9 @@ test('prepareDeploy rejects invalid deploy state shapes', async () => {
   const valid = {
     history: [],
     pending: [],
-    prevManifests: [{ source: manifestPath, dir: dir.path, version: MANIFEST_VERSION, entries: [entry] }],
+    prevManifests: [
+      { source: manifestPath, dir: dir.path, version: MANIFEST_VERSION, entries: [entry] },
+    ],
     deployedAt: { [manifestPath]: { 'dist/a.js': 1000 } },
   };
   const cases: Array<[string, RegExp, (v: typeof valid) => unknown]> = [

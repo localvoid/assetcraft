@@ -6,7 +6,7 @@
 
 import { resolve } from 'node:path';
 
-import type { Manifest } from '../manifest.js';
+import type { Manifest, ManifestCompressedVariant } from '../manifest.js';
 import { cleanDirRecursive, normalizeRelativePath, pathIsWithin } from '../file.js';
 
 /** Options for {@link pruneDir}. */
@@ -50,7 +50,7 @@ export function collectManifestPaths(
       const path = normalizeKeepPath(dir, entry.path);
       keep.add(path);
       // Explicit variant paths recorded in `entry.compressed`…
-      for (const variant of Object.values(entry.compressed ?? {})) {
+      for (const variant of Object.values(entry.compressed ?? {}) as ManifestCompressedVariant[]) {
         if (variant !== undefined) {
           keep.add(normalizeKeepPath(dir, variant.path));
         }

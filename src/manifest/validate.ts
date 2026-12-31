@@ -71,11 +71,7 @@ export function validateManifestEntry(entry: unknown): string[] {
   if (typeof e['path'] !== 'string' || e['path'] === '') {
     errors.push('path must be a non-empty string');
   }
-  if (
-    typeof e['sha256'] !== 'string' ||
-    e['sha256'] === '' ||
-    !BASE64URL_RE.test(e['sha256'] as string)
-  ) {
+  if (typeof e['sha256'] !== 'string' || e['sha256'] === '' || !BASE64URL_RE.test(e['sha256'])) {
     errors.push('sha256 must be a base64url-encoded string');
   }
   if (typeof e['size'] !== 'number' || !Number.isInteger(e['size']) || e['size'] < 0) {
@@ -154,7 +150,7 @@ function validatePreloads(preload: unknown): string[] {
   }
   const errors: string[] = [];
   for (let i = 0; i < preload.length; i++) {
-    const item = preload[i];
+    const item: unknown = preload[i];
     if (typeof item !== 'object' || item === null || Array.isArray(item)) {
       errors.push(`preload[${i}] must be an object`);
       continue;
@@ -554,7 +550,7 @@ export function parseManifest(data: string): Manifest {
   try {
     parsed = JSON.parse(data);
   } catch (error) {
-    throw Error(`Invalid manifest JSON: ${(error as Error).message}`);
+    throw Error(`Invalid manifest JSON: ${(error as Error).message}`, { cause: error });
   }
   const errors = validateManifest(parsed);
   if (errors.length > 0) {

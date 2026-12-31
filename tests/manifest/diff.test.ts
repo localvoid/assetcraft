@@ -35,7 +35,12 @@ function manifestOf(...entries: ManifestEntry[]): Manifest {
 
 describe('diffManifests', () => {
   test('empty manifests produce empty diff', () => {
-    expect(diffManifests(manifestOf(), manifestOf())).toEqual({ added: [], removed: [], changed: [], unchanged: [] });
+    expect(diffManifests(manifestOf(), manifestOf())).toEqual({
+      added: [],
+      removed: [],
+      changed: [],
+      unchanged: [],
+    });
   });
 
   test('reports added entries in next order', () => {
@@ -107,7 +112,10 @@ describe('diffManifests', () => {
     const gone2 = mkEntry({ path: 'gone2.js', sha256: 'g2' });
     const nextChanged = mkEntry({ path: 'changed.js', sha256: 'new' });
     const added = mkEntry({ path: 'added.js', sha256: 'a' });
-    const diff = diffManifests(manifestOf(keep, oldChanged, gone1, gone2), manifestOf(nextChanged, keep, added));
+    const diff = diffManifests(
+      manifestOf(keep, oldChanged, gone1, gone2),
+      manifestOf(nextChanged, keep, added),
+    );
     expect(diff.added).toEqual([added]);
     expect(diff.removed).toEqual([gone1, gone2]);
     expect(diff.unchanged).toEqual([keep]);

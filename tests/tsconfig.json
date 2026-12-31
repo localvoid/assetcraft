@@ -6,7 +6,7 @@
     "moduleResolution": "nodenext",
     "moduleDetection": "force",
     "lib": ["ES2024"],
-    "types": ["node", "bun"],
+    "types": ["bun"],
     "noImplicitOverride": true,
     "noUnusedLocals": true,
     "skipLibCheck": true

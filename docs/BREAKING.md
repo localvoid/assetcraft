@@ -130,8 +130,8 @@ Helpers: `url: '/' + path` unless the URL scheme differs from disk layout; `immu
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { compressAsset, isCompressible } from 'assetcraft/compress';
-import { urlSafeSHA256 } from 'assetcraft/manifest/build';
 import { updateFile } from 'assetcraft/file';
+import { urlSafeSHA256 } from 'assetcraft/manifest/build';
 
 await writeFile(join(outDir, path), bytes); // identity files first
 
@@ -152,10 +152,7 @@ for (const entry of builder.entries) {
   }
   manifest.push(Object.keys(compressed).length > 0 ? { ...entry, compressed } : entry);
 }
-await updateFile(
-  'dist/manifest.json',
-  JSON.stringify({ version: 1, entries: manifest }, null, 2),
-);
+await updateFile('dist/manifest.json', JSON.stringify({ version: 1, entries: manifest }, null, 2));
 ```
 
 Only variants meeting the `sizeMin` / `sizeMinDiffRatio` threshold are kept (`<path>.br`, `<path>.zst`, `<path>.gz`).

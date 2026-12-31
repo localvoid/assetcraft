@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import type { ManifestEntry } from '../../src/manifest.js';
-import { MANIFEST_VERSION, importManifests } from '../../src/manifest.js';
+import { importManifests, MANIFEST_VERSION } from '../../src/manifest.js';
 
 describe('importManifests', () => {
   test('returns empty array for no inputs', async () => {

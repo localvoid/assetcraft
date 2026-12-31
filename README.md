@@ -35,14 +35,14 @@ Entry `path` is the output-relative disk path. Entry `url` is the public URL (st
 ## Quickstart
 
 ```ts
+import type { Manifest, ManifestEntry } from 'assetcraft/manifest';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
-import type { Manifest, ManifestEntry } from 'assetcraft/manifest';
-import { MANIFEST_VERSION } from 'assetcraft/manifest';
-import { ManifestBuilder, computeIntegrity, urlSafeSHA256 } from 'assetcraft/manifest/build';
 import { compressAsset, isCompressible } from 'assetcraft/compress';
-import { pruneDir } from 'assetcraft/manifest/prune';
 import { updateFile } from 'assetcraft/file';
+import { MANIFEST_VERSION } from 'assetcraft/manifest';
+import { computeIntegrity, ManifestBuilder, urlSafeSHA256 } from 'assetcraft/manifest/build';
+import { pruneDir } from 'assetcraft/manifest/prune';
 
 const outDir = 'dist';
 const builder = new ManifestBuilder();
@@ -156,7 +156,7 @@ Absolute (`scheme://…`, `//…`) serving references are assumed third-party an
 `urlSafeSHA256(content)` computes the base64url SHA-256 used for `sha256` fields and content-hashed paths. `computeIntegrity(content, algo)` computes the SRI string (`sha256 | sha384 | sha512`).
 
 ```ts
-import { urlSafeSHA256, computeIntegrity, createPathFormatter } from 'assetcraft/manifest/build';
+import { computeIntegrity, createPathFormatter, urlSafeSHA256 } from 'assetcraft/manifest/build';
 
 // Optional: build a content-hashed path before creating the entry.
 // Options: { dir?: string, hash?: number } (hash length, default 12).
@@ -351,7 +351,7 @@ const headers = buildResponseHeaders(entry, {
 Preloads (`ManifestPreload { url, as?, crossorigin?, fetchPriority?, media? }`):
 
 ```ts
-import { getLinkHeader, getPreloadLink, getPreloadAs } from 'assetcraft/http';
+import { getLinkHeader, getPreloadAs, getPreloadLink } from 'assetcraft/http';
 
 getPreloadAs('js'); // script | style | font | image | audio | video | document | fetch | undefined
 getPreloadLink('/fonts/body.woff2', { as: 'font' });
@@ -404,7 +404,7 @@ formatFileSize(1536); // '1.50KB'
 ## Commands
 
 - `bun run build` — compile to `dist/`
-- `bun run check` — type-aware lint (oxlint + oxlint-tsgolint)
+- `bun lint` — type-aware lint + type check
 - `bun test tests/` — test suite
 - `bun run format` — format
 

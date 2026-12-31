@@ -52,10 +52,7 @@ describe('collectManifestPaths', () => {
   test('accepts a list of manifests', async () => {
     await using tmp = await mkdtempDisposable(join(tmpdir(), 'assetcraft-test-'));
     const dir = tmp.path;
-    const manifests: Manifest[] = [
-      manifestOf(mkEntry('one.js')),
-      manifestOf(mkEntry('two.js')),
-    ];
+    const manifests: Manifest[] = [manifestOf(mkEntry('one.js')), manifestOf(mkEntry('two.js'))];
     expect([...collectManifestPaths(manifests, dir)].sort()).toEqual(['one.js', 'two.js']);
   });
 

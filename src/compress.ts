@@ -9,13 +9,13 @@ import { promisify } from 'node:util';
 import {
   brotliCompress,
   brotliCompressSync,
+  type BrotliOptions,
   constants,
   gzip,
   gzipSync,
+  type ZlibOptions,
   zstdCompress,
   zstdCompressSync,
-  type BrotliOptions,
-  type ZlibOptions,
   type ZstdOptions,
 } from 'node:zlib';
 

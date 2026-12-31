@@ -522,7 +522,7 @@ function parseDeployState(data: string): DeployState {
   try {
     parsed = JSON.parse(data);
   } catch (err) {
-    throw new Error(`Invalid deploy state: not valid JSON (${String(err)})`);
+    throw new Error(`Invalid deploy state: not valid JSON (${String(err)})`, { cause: err });
   }
   if (!isObject(parsed)) {
     throw new Error('Invalid deploy state: expected a JSON object');
@@ -586,10 +586,10 @@ function parsePending(value: unknown): PendingRemoval[] {
       );
     }
     result.push({
-      source: item['source'] as string,
-      path: item['path'] as string,
-      url: item['url'] as string,
-      missedDeploys: item['missedDeploys'] as number,
+      source: item['source'],
+      path: item['path'],
+      url: item['url'],
+      missedDeploys: item['missedDeploys'],
     });
   }
   return result;
@@ -627,8 +627,8 @@ function parsePrevManifests(value: unknown): ManifestSnapshot[] {
       );
     }
     return {
-      source: item['source'] as string,
-      dir: item['dir'] as string,
+      source: item['source'],
+      dir: item['dir'],
       version: MANIFEST_VERSION,
       entries: item['entries'] as ManifestEntry[],
     };
@@ -670,6 +670,7 @@ async function loadDeployState(path: string): Promise<DeployState | undefined> {
     }
     throw new Error(
       `Invalid deploy state '${path}': ${err instanceof Error ? err.message : String(err)}`,
+      { cause: err },
     );
   }
 }
@@ -680,10 +681,11 @@ async function loadManifestFile(path: string): Promise<Manifest> {
     return parseManifest(await fs.readFile(path, 'utf8'));
   } catch (err) {
     if ((err as NodeJS.ErrnoException)?.code === 'ENOENT') {
-      throw new Error(`Invalid manifest '${path}': file not found`);
+      throw new Error(`Invalid manifest '${path}': file not found`, { cause: err });
     }
     throw new Error(
       `Invalid manifest '${path}': ${err instanceof Error ? err.message : String(err)}`,
+      { cause: err },
     );
   }
 }
@@ -694,10 +696,7 @@ async function loadManifestFile(path: string): Promise<Manifest> {
  * key is origin-scoped).
  * @throws On immutable URL reuse with different content (cache collision).
  */
-function checkHistory(
-  manifests: readonly Manifest[],
-  prevEntries?: DeployHistoryEntry[],
-): void {
+function checkHistory(manifests: readonly Manifest[], prevEntries?: DeployHistoryEntry[]): void {
   const hashes = new Map(prevEntries?.map((entry) => [entry.url, entry.sha256]));
   for (const manifest of manifests) {
     for (const entry of manifest.entries) {

@@ -10,7 +10,7 @@
     "moduleDetection": "force",
     "customConditions": ["bun"],
     "lib": ["ES2024"],
-    "types": ["node"],
+    "types": ["bun"],
     "isolatedModules": true,
     "declaration": true,
     "declarationMap": true,

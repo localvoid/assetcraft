@@ -21,4 +21,4 @@ src/
 
 ## Commands
 
-- `bun run check` - Type-aware lint (oxlint + oxlint-tsgolint, typeCheck: true)
+- `bun lint` - Type-aware lint + type check (typeAware/typeCheck in bunfig.toml)

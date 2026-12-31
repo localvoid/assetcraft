@@ -4,6 +4,7 @@ on:
     paths:
       - src/**
       - tests/**
+      - bunfig.toml
       - bun.lock
     branches:
       - main
@@ -11,6 +12,7 @@ on:
     paths:
       - src/**
       - tests/**
+      - bunfig.toml
       - bun.lock
     branches:
       - main
@@ -44,5 +46,6 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-bun-
       - run: bun install
-      - run: bun run check
+      - run: bun lint
+      - run: bun fmt --check
       - run: bun run build

@@ -36,7 +36,8 @@ jobs:
           path: ${{ env.ACTION_CACHE_PATH }}
           key: ${{ runner.os }}
       - run: bun install
-      - run: bun run check
+      - run: bun lint
+      - run: bun fmt --check
       - run: bun run build
       - name: Increment versions and push changes
         if: ${{ github.event.inputs.increment != 'ignore' }}

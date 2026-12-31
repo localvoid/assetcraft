@@ -186,9 +186,7 @@ describe('getPreloadLink', () => {
     expect(getPreloadLink('/a.css', { media: 'screen and (max-width: 600px)' })).toBe(
       '</a.css>; rel=preload; media="screen and (max-width: 600px)"',
     );
-    expect(getPreloadLink('/a.css', { media: 'a;b' })).toBe(
-      '</a.css>; rel=preload; media="a;b"',
-    );
+    expect(getPreloadLink('/a.css', { media: 'a;b' })).toBe('</a.css>; rel=preload; media="a;b"');
     expect(getPreloadLink('/a.css', { media: 'a"b\\c' })).toBe(
       '</a.css>; rel=preload; media="a\\"b\\\\c"',
     );

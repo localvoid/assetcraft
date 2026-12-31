@@ -422,9 +422,9 @@ describe('validateManifestReferences', () => {
   });
 
   test('requires symbols to point at a sourcemap entry', () => {
-    expect(
-      validateManifestReferences(manifestOf(refEntry({ symbols: 'assets/app.js' }))),
-    ).toEqual(["[0] symbols 'assets/app.js' must reference a 'sourcemap' entry (found 'js')"]);
+    expect(validateManifestReferences(manifestOf(refEntry({ symbols: 'assets/app.js' })))).toEqual([
+      "[0] symbols 'assets/app.js' must reference a 'sourcemap' entry (found 'js')",
+    ]);
   });
 
   test('reports dangling serving references', () => {
@@ -450,10 +450,7 @@ describe('validateManifestReferences', () => {
   test('skips absolute serving references unless checkExternalUrls is set', () => {
     const manifest = manifestOf(
       refEntry({
-        preload: [
-          { url: 'https://cdn.example/font.woff2' },
-          { url: '//cdn.example/other.woff2' },
-        ],
+        preload: [{ url: 'https://cdn.example/font.woff2' }, { url: '//cdn.example/other.woff2' }],
       }),
     );
     expect(validateManifestReferences(manifest)).toEqual([]);
@@ -590,9 +587,7 @@ describe('assertManifest', () => {
 describe('parseManifest', () => {
   test('parses a valid JSON manifest', () => {
     const entry = validEntry();
-    const manifest = parseManifest(
-      JSON.stringify({ version: MANIFEST_VERSION, entries: [entry] }),
-    );
+    const manifest = parseManifest(JSON.stringify({ version: MANIFEST_VERSION, entries: [entry] }));
     expect(manifest as unknown).toEqual({ version: MANIFEST_VERSION, entries: [entry] });
   });
 

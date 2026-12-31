@@ -289,9 +289,10 @@ export function urlToString(url: ManifestEntry['url']): string {
 export async function importManifests(
   manifests: string[],
 ): Promise<{ path: string; manifest: Manifest }[]> {
-  const result = [];
+  const result: { path: string; manifest: Manifest }[] = [];
   for (const path of manifests) {
-    const manifest = (await import(path, { with: { type: 'json' } })).default;
+    const manifest = ((await import(path, { with: { type: 'json' } })) as { default: Manifest })
+      .default;
     result.push({ path, manifest });
   }
   return result;

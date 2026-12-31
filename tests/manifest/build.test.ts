@@ -159,17 +159,17 @@ describe('ManifestBuilder import', () => {
   test('throws on duplicate external name', () => {
     const b = new ManifestBuilder();
     b.import(manifestOf(mkEntry({ path: 'a.js', sha256: 'aaa', name: 'dup' })));
-    expect(() => b.import(manifestOf(mkEntry({ path: 'b.js', sha256: 'bbb', name: 'dup' })))).toThrow(
-      "name 'dup' already exists",
-    );
+    expect(() =>
+      b.import(manifestOf(mkEntry({ path: 'b.js', sha256: 'bbb', name: 'dup' }))),
+    ).toThrow("name 'dup' already exists");
   });
 
   test('throws on external url conflict with different hash', () => {
     const b = new ManifestBuilder();
     b.import(manifestOf(mkEntry({ path: 'a.js', sha256: 'aaa', url: '/same.js' })));
-    expect(() => b.import(manifestOf(mkEntry({ path: 'b.js', sha256: 'bbb', url: '/same.js' })))).toThrow(
-      "url '/same.js' already exists",
-    );
+    expect(() =>
+      b.import(manifestOf(mkEntry({ path: 'b.js', sha256: 'bbb', url: '/same.js' }))),
+    ).toThrow("url '/same.js' already exists");
   });
 });
 
