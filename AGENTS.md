@@ -21,4 +21,4 @@ src/
 
 ## Commands
 
-- `bun lint` - Type-aware lint + type check (typeAware/typeCheck in bunfig.toml)
+- `bun lint` - Type-aware lint + type check
